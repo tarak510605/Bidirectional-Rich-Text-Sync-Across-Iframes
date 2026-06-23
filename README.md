@@ -1,6 +1,5 @@
 # Bidirectional Rich Text Sync Across Iframes
 
-Production-quality engineering assessment submission demonstrating isolated iframe editors synchronized through a host-page `window.postMessage` broker.
 
 ## Project Overview
 
