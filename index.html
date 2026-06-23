@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bidirectional Rich Text Sync Across Iframes</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="host-page">
+  <div class="ambient-grid" aria-hidden="true"></div>
+  <header class="app-header">
+    <div>
+      
+      <h1>Bidirectional Rich Text Sync Across Iframes</h1>
+      
+    </div>
+    <div class="system-status" aria-live="polite">
+      <span class="status-dot" id="hostStatusDot"></span>
+      <span id="hostStatusText">Ready for sync</span>
+    </div>
+  </header>
+
+  <main class="host-shell">
+    <section class="overview-strip" aria-label="Synchronization architecture">
+      <div>
+        <span class="step-kicker">Frame A</span>
+        <strong>Editor event</strong>
+      </div>
+      <span class="flow-arrow">→</span>
+      <div>
+        <span class="step-kicker">Host</span>
+        <strong>Validated broker</strong>
+      </div>
+      <span class="flow-arrow">→</span>
+      <div>
+        <span class="step-kicker">Frame B</span>
+        <strong>Mirrored content</strong>
+      </div>
+    </section>
+
+    <section class="frames-grid" aria-label="Synchronized editor frames">
+      <article class="frame-panel" data-frame-panel="A">
+        <div class="panel-header">
+          <div>
+            <h2>Frame A</h2>
+            <p>Source or receiver</p>
+          </div>
+          <span class="frame-badge" id="frameAState">Connected</span>
+        </div>
+        <iframe
+          id="frameA"
+          title="Rich text editor frame A"
+          src="editor.html?frame=A"
+          loading="eager"
+        ></iframe>
+      </article>
+
+      <article class="frame-panel" data-frame-panel="B">
+        <div class="panel-header">
+          <div>
+            <h2>Frame B</h2>
+            <p>Mirrors changes from Frame A and sends its own</p>
+          </div>
+          <span class="frame-badge" id="frameBState">Connected</span>
+        </div>
+        <iframe
+          id="frameB"
+          title="Rich text editor frame B"
+          src="editor.html?frame=B"
+          loading="eager"
+        ></iframe>
+      </article>
+    </section>
+
+    <aside class="activity-panel" aria-labelledby="activityTitle">
+      <div class="activity-header">
+        <div>
+          <p class="eyebrow">Host Broker</p>
+          <h2 id="activityTitle">postMessage Activity</h2>
+        </div>
+        <button class="ghost-button" id="clearLogButton" type="button">Clear</button>
+      </div>
+      <ol class="activity-log" id="activityLog" aria-live="polite">
+        <li class="empty-log">No messages yet. Format or type in either editor.</li>
+      </ol>
+    </aside>
+  </main>
+
+  <script src="host.js" defer></script>
+</body>
+</html>

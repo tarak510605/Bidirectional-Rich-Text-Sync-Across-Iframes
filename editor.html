@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rich Text Editor Frame</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="editor-page">
+  <main class="editor-shell" data-sync-state="idle">
+    <header class="editor-header">
+      <div>
+        <p class="eyebrow" id="frameLabel">Frame</p>
+        <h1>Rich Text Editor</h1>
+      </div>
+      <span class="sync-indicator" id="syncIndicator" aria-live="polite">In sync</span>
+    </header>
+
+    <nav class="toolbar" aria-label="Formatting toolbar">
+      <button class="tool-button" type="button" data-command="bold" aria-pressed="false" title="Bold">
+        <strong>B</strong>
+      </button>
+      <button class="tool-button" type="button" data-command="italic" aria-pressed="false" title="Italic">
+        <em>I</em>
+      </button>
+      <button class="tool-button" type="button" data-command="strikeThrough" aria-pressed="false" title="Strikethrough">
+        <span class="strike-icon">S</span>
+      </button>
+      <span class="toolbar-divider" aria-hidden="true"></span>
+      <button class="tool-button" type="button" data-command="undo" title="Undo">
+        ↶
+      </button>
+      <button class="tool-button" type="button" data-command="redo" title="Redo">
+        ↷
+      </button>
+    </nav>
+
+    <section
+      id="editor"
+      class="editor-area"
+      contenteditable="true"
+      spellcheck="true"
+      data-placeholder="Start typing here..."
+      aria-label="Editable rich text content"
+    ></section>
+  </main>
+
+  <script src="editor.js" defer></script>
+</body>
+</html>
